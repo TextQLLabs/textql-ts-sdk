@@ -16,6 +16,7 @@ import {
 	createChat,
 	getConfig,
 	getHistory,
+	getModels,
 	listChats,
 	sendMessage,
 	watchChat,
@@ -198,6 +199,8 @@ export function ChatPage({
 	const [draft, setDraft] = useState('');
 	const [selectedConnectorIds, setSelectedConnectorIds] = useState<number[]>([]);
 	const [selectedModel, setSelectedModel] = useState<string>(DEFAULT_CHAT_MODEL);
+	const [availableModels, setAvailableModels] = useState<string[] | null>(null);
+	const restoredModel = useRef(false);
 	/** Desktop: collapsible panel. Mobile: drawer open state. */
 	const location = useLocation();
 	/** A full-panel section route: the shell stays, the chat pane is replaced. */
@@ -324,6 +327,7 @@ export function ChatPage({
 	useEffect(() => {
 		const prefs = loadLastChatConfig();
 		if (prefs) {
+			restoredModel.current = true;
 			setSelectedModel(prefs.model);
 			setSelectedConnectorIds(prefs.connectorIds);
 		}
@@ -331,6 +335,28 @@ export function ChatPage({
 		void loadConfig();
 		setPrefsReady(true);
 	}, [loadConfig]);
+
+	useEffect(() => {
+		if (agentMode) return;
+		let cancelled = false;
+		getModels()
+			.then(({ models, defaultModel }) => {
+				if (cancelled) return;
+				setAvailableModels(models);
+				if (models.length === 0) return;
+				setSelectedModel((current) => {
+					if (restoredModel.current && models.includes(current)) return current;
+					if (defaultModel) return defaultModel;
+					return models.includes(current) ? current : models[0];
+				});
+			})
+			.catch((cause) => {
+				console.warn('Unable to load the models these roles can use', cause);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [agentMode]);
 
 	// A chat created with no connector isn't rejected — it fails on the first run
 	// with "configuring paradigm: missing connector". Default to the org's first
@@ -756,6 +782,7 @@ export function ChatPage({
 		onConnectorIdsChange: setSelectedConnectorIds,
 		selectedModel: agentMode ? (appConfig?.model ?? '') : selectedModel,
 		onModelChange: setSelectedModel,
+		models: availableModels ?? undefined,
 		sending: sending || uploading || (agentMode && !appConfig),
 		configLocked,
 		agentMode,

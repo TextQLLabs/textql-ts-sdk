@@ -53,6 +53,17 @@ stored. Everything under `/v3/textql` is sent with the role key.
 - **Never more than the user has.** TextQL refuses the mint unless the user
   already holds every role.
 
+### Which models it can use
+
+The composer's model picker is filled from `GET /v3/textql/models`, which calls
+`rbac.who_am_i()` with the role key and returns its `model_access`. TextQL
+works that out from the assumed roles' model settings (allowed models, whether
+the role may choose, its default) and the org's enabled models, ignoring the
+user's other roles. Chat creation checks the requested model against the same
+roles, so the picker only offers models a new chat will accept, and preselects
+the default TextQL resolves for those roles unless the user picked a model last
+time that is still allowed.
+
 ### How long it lasts
 
 The key lasts two hours, the length of an Assume Roles session in the app

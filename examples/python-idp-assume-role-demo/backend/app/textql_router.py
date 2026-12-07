@@ -147,6 +147,11 @@ class ConfigResponse(BaseModel):
     email: Optional[str] = None
 
 
+class ModelsResponse(BaseModel):
+    models: list[str]
+    default_model: Optional[str] = None
+
+
 class CreateChatRequest(BaseModel):
     model: str = Field("MODEL_OPUS_4_8", description="TextQL model identifier")
     connector_ids: list[int] = Field(
@@ -484,6 +489,33 @@ async def get_config():
         app_url=sdk.sdk_configuration.get_server_details()[0].rstrip("/"),
         email=email,
     )
+
+
+_PLACEHOLDER_MODELS = {"MODEL_UNKNOWN", "MODEL_DEFAULT", "MODEL_DEFAULT_SYSTEM"}
+
+
+@router.get("/models", response_model=ModelsResponse)
+async def list_models():
+    """The models the role key's member may start a chat on.
+
+    WhoAmI's `model_access` is resolved from the roles the key assumed, not the
+    member's other roles, together with the org's enabled models. `create_chat`
+    is checked against the same roles, so the picker offers only models the
+    chat will accept.
+    """
+    logger.info("[list_models] request")
+    me = _unwrap(await _get_sdk().rbac.who_am_i_async(body={}), "who_am_i")
+    access = me.model_access
+    models = [
+        str(model)
+        for model in (access.allowed_models if access and access.allowed_models else [])
+        if str(model) not in _PLACEHOLDER_MODELS
+    ]
+    default_model = str(access.default_model) if access and access.default_model else None
+    if default_model not in models:
+        default_model = None
+    logger.info("[list_models] response | returned=%d default=%s", len(models), default_model)
+    return ModelsResponse(models=models, default_model=default_model)
 
 
 @router.post("/cells/{cell_id}/resolve")

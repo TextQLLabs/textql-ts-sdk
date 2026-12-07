@@ -128,6 +128,27 @@ export async function getConfig(): Promise<AppConfig> {
 	};
 }
 
+/**
+ * The models the role key may start a chat on, from TextQL's WhoAmI. They come
+ * from the assumed roles and the org's enabled models, not the member's other roles.
+ */
+export type AvailableModels = {
+	models: string[];
+	defaultModel: string | null;
+};
+
+export async function getModels(): Promise<AvailableModels> {
+	const response = await fetch(`${BASE}/models`);
+	const payload = (await readJson(response, 'Unable to read models.')) as {
+		models?: unknown;
+		default_model?: string | null;
+	};
+	const models = Array.isArray(payload.models)
+		? payload.models.filter((model): model is string => typeof model === 'string')
+		: [];
+	return { models, defaultModel: payload.default_model ?? null };
+}
+
 export type ChatFile = {
 	id: string;
 	name: string;
