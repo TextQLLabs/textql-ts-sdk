@@ -793,6 +793,8 @@ export * from "./textql-rpc-public-patches-deny-patch-request.js";
 export * from "./textql-rpc-public-patches-exchange-ontology-github-code-request.js";
 export * from "./textql-rpc-public-patches-exchange-ontology-github-code-response.js";
 export * from "./textql-rpc-public-patches-file-chat-usage.js";
+export * from "./textql-rpc-public-patches-file-patch-request.js";
+export * from "./textql-rpc-public-patches-file-patch-response.js";
 export * from "./textql-rpc-public-patches-file-usage.js";
 export * from "./textql-rpc-public-patches-finalize-ontology-file-upload-request.js";
 export * from "./textql-rpc-public-patches-finalize-ontology-file-upload-response.js";

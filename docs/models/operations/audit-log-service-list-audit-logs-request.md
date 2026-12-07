@@ -8,6 +8,7 @@ import { AuditLogServiceListAuditLogsRequest } from "@textql/sdk/models/operatio
 let value: AuditLogServiceListAuditLogsRequest = {
   body: {
     after: new Date("2023-01-15T01:30:15.01Z"),
+    before: new Date("2023-01-15T01:30:15.01Z"),
   },
 };
 ```

@@ -15,6 +15,7 @@ import { ontologyDeleteDirectory } from "../funcs/ontology-delete-directory.js";
 import { ontologyDeleteFile } from "../funcs/ontology-delete-file.js";
 import { ontologyDenyPatch } from "../funcs/ontology-deny-patch.js";
 import { ontologyExchangeGithubCode } from "../funcs/ontology-exchange-github-code.js";
+import { ontologyFilePatch } from "../funcs/ontology-file-patch.js";
 import { ontologyFinalizeFileUpload } from "../funcs/ontology-finalize-file-upload.js";
 import { ontologyGetAnaConfig } from "../funcs/ontology-get-ana-config.js";
 import { ontologyGetCodeownerCoverage } from "../funcs/ontology-get-codeowner-coverage.js";
@@ -272,6 +273,26 @@ export class Ontology extends ClientSDK {
     operations.OntologyManagementServiceExchangeOntologyGithubCodeResponse
   > {
     return unwrapAsync(ontologyExchangeGithubCode(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * FilePatch is the author's act on their own Draft: the patch opens and lands on the  author's standing when they can write every touched path and the folder's count  is met; otherwise it stays open with the author's signature counted (when an Approver)  and the patch's Approvers are asked to review. Author-only, Draft-only.
+   *
+   * @remarks
+   * FilePatch is the author's act on their own Draft: the patch opens and lands on the
+   *  author's standing when they can write every touched path and the folder's count
+   *  is met; otherwise it stays open with the author's signature counted (when an Approver)
+   *  and the patch's Approvers are asked to review. Author-only, Draft-only.
+   */
+  async filePatch(
+    request: operations.OntologyManagementServiceFilePatchRequest,
+    options?: RequestOptions,
+  ): Promise<operations.OntologyManagementServiceFilePatchResponse> {
+    return unwrapAsync(ontologyFilePatch(
       this,
       request,
       options,

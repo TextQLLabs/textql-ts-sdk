@@ -17,6 +17,7 @@
 * [deleteFile](#deletefile) - DeleteOntologyFile
 * [denyPatch](#denypatch) - DenyPatch
 * [exchangeGithubCode](#exchangegithubcode) - ExchangeOntologyGithubCode
+* [filePatch](#filepatch) - FilePatch is the author's act on their own Draft: the patch opens and lands on the  author's standing when they can write every touched path and the folder's count  is met; otherwise it stays open with the author's signature counted (when an Approver)  and the patch's Approvers are asked to review. Author-only, Draft-only.
 * [finalizeFileUpload](#finalizefileupload) - FinalizeOntologyFileUpload
 * [getCodeownerCoverage](#getcodeownercoverage) - GetCodeownerCoverage
 * [getConfigExportCapabilities](#getconfigexportcapabilities) - GetConfigExportCapabilities
@@ -1018,6 +1019,82 @@ run();
 ### Response
 
 **Promise\<[operations.OntologyManagementServiceExchangeOntologyGithubCodeResponse](../../models/operations/ontology-management-service-exchange-ontology-github-code-response.md)\>**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.TextqlDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## filePatch
+
+FilePatch is the author's act on their own Draft: the patch opens and lands on the
+ author's standing when they can write every touched path and the folder's count
+ is met; otherwise it stays open with the author's signature counted (when an Approver)
+ and the patch's Approvers are asked to review. Author-only, Draft-only.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="OntologyManagementService_FilePatch" method="post" path="/textql.rpc.public.patches.OntologyManagementService/FilePatch" -->
+```typescript
+import { Textql } from "@textql/sdk";
+
+const textql = new Textql({
+  apiKey: process.env["TEXTQL_API_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await textql.ontology.filePatch({
+    body: {},
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { TextqlCore } from "@textql/sdk/core.js";
+import { ontologyFilePatch } from "@textql/sdk/funcs/ontology-file-patch.js";
+
+// Use `TextqlCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const textql = new TextqlCore({
+  apiKey: process.env["TEXTQL_API_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await ontologyFilePatch(textql, {
+    body: {},
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ontologyFilePatch failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.OntologyManagementServiceFilePatchRequest](../../models/operations/ontology-management-service-file-patch-request.md)                                              | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.OntologyManagementServiceFilePatchResponse](../../models/operations/ontology-management-service-file-patch-response.md)\>**
 
 ### Errors
 

@@ -255,6 +255,23 @@ const ontologyExchangeGithubCode =
       ),
     )) as typeof import("../funcs/ontology-exchange-github-code.js").ontologyExchangeGithubCode;
 
+let ontologyFilePatch$module:
+  | Promise<typeof import("../funcs/ontology-file-patch.js")>
+  | undefined;
+const ontologyFilePatch =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/ontology-file-patch.js").ontologyFilePatch
+    >
+  ) =>
+    new APIPromise(
+      (ontologyFilePatch$module ??= import("../funcs/ontology-file-patch.js")
+        .catch((error: unknown) => {
+          ontologyFilePatch$module = undefined;
+          throw error;
+        })).then((module) => module.ontologyFilePatch(...args).$inspect()),
+    )) as typeof import("../funcs/ontology-file-patch.js").ontologyFilePatch;
+
 let ontologyFinalizeFileUpload$module:
   | Promise<typeof import("../funcs/ontology-finalize-file-upload.js")>
   | undefined;
@@ -1533,6 +1550,26 @@ export class Ontology extends ClientSDK {
     operations.OntologyManagementServiceExchangeOntologyGithubCodeResponse
   > {
     return unwrapAsync(ontologyExchangeGithubCode(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * FilePatch is the author's act on their own Draft: the patch opens and lands on the  author's standing when they can write every touched path and the folder's count  is met; otherwise it stays open with the author's signature counted (when an Approver)  and the patch's Approvers are asked to review. Author-only, Draft-only.
+   *
+   * @remarks
+   * FilePatch is the author's act on their own Draft: the patch opens and lands on the
+   *  author's standing when they can write every touched path and the folder's count
+   *  is met; otherwise it stays open with the author's signature counted (when an Approver)
+   *  and the patch's Approvers are asked to review. Author-only, Draft-only.
+   */
+  async filePatch(
+    request: operations.OntologyManagementServiceFilePatchRequest,
+    options?: RequestOptions,
+  ): Promise<operations.OntologyManagementServiceFilePatchResponse> {
+    return unwrapAsync(ontologyFilePatch(
       this,
       request,
       options,
