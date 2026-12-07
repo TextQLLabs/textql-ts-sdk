@@ -22,7 +22,7 @@ import {
 import { AgentAvatar } from './AgentAvatar';
 import { UnicodeSpinner } from './UnicodeSpinner';
 
-import { CHAT_MODELS, CHAT_MODEL_LABELS, DEFAULT_CHAT_MODEL } from '../lib/chatModels';
+import { CHAT_MODELS, DEFAULT_CHAT_MODEL, chatModelOption } from '../lib/chatModels';
 import { connectorIconSrc } from '../lib/connectorIcons';
 import { connectorsCache, useConnectors } from '../lib/connectorsCache';
 import { cx } from '../lib/cx';
@@ -39,6 +39,8 @@ type Props = {
 	configLocked?: boolean;
 	selectedConnectorIds?: number[];
 	selectedModel?: string;
+	/** Model IDs the picker offers. Unset falls back to the models `chatModels.ts` knows. */
+	models?: string[];
 	onValueChange?: (value: string) => void;
 	onConnectorIdsChange?: (ids: number[]) => void;
 	onModelChange?: (model: string) => void;
@@ -74,6 +76,7 @@ export function Composer({
 	configLocked = false,
 	selectedConnectorIds = [],
 	selectedModel = DEFAULT_CHAT_MODEL as string,
+	models,
 	onValueChange,
 	onConnectorIdsChange,
 	onModelChange,
@@ -114,7 +117,9 @@ export function Composer({
 	const selectedModelLabel =
 		agentLabel && selectedModel === 'MODEL_UNKNOWN'
 			? 'Agent default'
-			: (CHAT_MODEL_LABELS[selectedModel] ?? selectedModel);
+			: chatModelOption(selectedModel).label || selectedModel;
+
+	const modelOptions = (models ?? CHAT_MODELS.map((model) => model.id)).map(chatModelOption);
 
 	const selectedChips = selectedConnectorIds.map((id) => {
 		const match = connectors.connectors.find((connector) => connector.id === id);
@@ -433,7 +438,12 @@ export function Composer({
 										aria-label="Models"
 									>
 										<div className={cx(FLYOUT_SECTION, 'max-h-60 overflow-y-auto pb-1')}>
-											{CHAT_MODELS.map((model) => (
+											{modelOptions.length === 0 && (
+												<p className={cx(FLYOUT_STATE, 'p-2')}>
+													No models are available to these roles.
+												</p>
+											)}
+											{modelOptions.map((model) => (
 												<button
 													key={model.id}
 													type="button"
@@ -454,9 +464,11 @@ export function Composer({
 															<span className="overflow-hidden text-[12.5px] font-semibold text-ellipsis whitespace-nowrap text-text-strong">
 																{model.label}
 															</span>
-															<span className="overflow-hidden text-[11px] text-ellipsis whitespace-nowrap text-muted">
-																{model.hint}
-															</span>
+															{model.hint && (
+																<span className="overflow-hidden text-[11px] text-ellipsis whitespace-nowrap text-muted">
+																	{model.hint}
+																</span>
+															)}
 														</span>
 													</span>
 													{selectedModel === model.id && (
