@@ -472,6 +472,7 @@ async function run() {
   const result = await textql.auditLogs.list({
     body: {
       after: new Date("2023-01-15T01:30:15.01Z"),
+      before: new Date("2023-01-15T01:30:15.01Z"),
     },
   });
 
@@ -499,6 +500,7 @@ async function run() {
   const res = await auditLogsList(textql, {
     body: {
       after: new Date("2023-01-15T01:30:15.01Z"),
+      before: new Date("2023-01-15T01:30:15.01Z"),
     },
   });
   if (res.ok) {

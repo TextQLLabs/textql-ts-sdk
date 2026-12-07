@@ -421,6 +421,7 @@ run();
 * [deleteFile](docs/sdks/ontology/README.md#deletefile) - DeleteOntologyFile
 * [denyPatch](docs/sdks/ontology/README.md#denypatch) - DenyPatch
 * [exchangeGithubCode](docs/sdks/ontology/README.md#exchangegithubcode) - ExchangeOntologyGithubCode
+* [filePatch](docs/sdks/ontology/README.md#filepatch) - FilePatch is the author's act on their own Draft: the patch opens and lands on the  author's standing when they can write every touched path and the folder's count  is met; otherwise it stays open with the author's signature counted (when an Approver)  and the patch's Approvers are asked to review. Author-only, Draft-only.
 * [finalizeFileUpload](docs/sdks/ontology/README.md#finalizefileupload) - FinalizeOntologyFileUpload
 * [getCodeownerCoverage](docs/sdks/ontology/README.md#getcodeownercoverage) - GetCodeownerCoverage
 * [getConfigExportCapabilities](docs/sdks/ontology/README.md#getconfigexportcapabilities) - GetConfigExportCapabilities
@@ -917,6 +918,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`ontologyDeleteFile`](docs/sdks/ontology/README.md#deletefile) - DeleteOntologyFile
 - [`ontologyDenyPatch`](docs/sdks/ontology/README.md#denypatch) - DenyPatch
 - [`ontologyExchangeGithubCode`](docs/sdks/ontology/README.md#exchangegithubcode) - ExchangeOntologyGithubCode
+- [`ontologyFilePatch`](docs/sdks/ontology/README.md#filepatch) - FilePatch is the author's act on their own Draft: the patch opens and lands on the  author's standing when they can write every touched path and the folder's count  is met; otherwise it stays open with the author's signature counted (when an Approver)  and the patch's Approvers are asked to review. Author-only, Draft-only.
 - [`ontologyFinalizeFileUpload`](docs/sdks/ontology/README.md#finalizefileupload) - FinalizeOntologyFileUpload
 - [`ontologyGetAnaConfig`](docs/sdks/ontology/README.md#getanaconfig) - GetOntologyAnaConfig
 - [`ontologyGetCodeownerCoverage`](docs/sdks/ontology/README.md#getcodeownercoverage) - GetCodeownerCoverage

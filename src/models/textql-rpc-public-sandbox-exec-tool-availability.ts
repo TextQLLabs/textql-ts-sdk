@@ -10,7 +10,7 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type TextqlRpcPublicSandboxExecToolAvailability = {
   /**
-   * "python" | "bash" | "sql"
+   * "python" | "bash" | "sql" | "ontology_actions"
    */
   tool?: string | undefined;
   enabled?: boolean | undefined;

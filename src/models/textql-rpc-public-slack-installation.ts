@@ -108,6 +108,7 @@ export type TextqlRpcPublicSlackInstallation = {
    * Workspace name (fetched from Slack API)
    */
   name?: string | null | undefined;
+  needsReconnect?: boolean | null | undefined;
 };
 
 /** @internal */
@@ -119,6 +120,7 @@ export const TextqlRpcPublicSlackInstallation$inboundSchema: z.ZodMiniType<
     teamId: types.optional(types.string()),
     createdAt: types.optional(types.date()),
     name: z.optional(z.nullable(types.string())),
+    needsReconnect: z.optional(z.nullable(types.boolean())),
   })
 );
 

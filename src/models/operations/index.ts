@@ -222,6 +222,7 @@ export * from "./ontology-management-service-delete-ontology-directory.js";
 export * from "./ontology-management-service-delete-ontology-file.js";
 export * from "./ontology-management-service-deny-patch.js";
 export * from "./ontology-management-service-exchange-ontology-github-code.js";
+export * from "./ontology-management-service-file-patch.js";
 export * from "./ontology-management-service-finalize-ontology-file-upload.js";
 export * from "./ontology-management-service-get-codeowner-coverage.js";
 export * from "./ontology-management-service-get-config-export-capabilities.js";

@@ -8215,6 +8215,48 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/textql.rpc.public.patches.ExchangeOntologyGithubCodeResponse'
+  /textql.rpc.public.patches.OntologyManagementService/FilePatch:
+    post:
+      tags:
+        - OntologyManagementService
+      summary: 'FilePatch is the author''s act on their own Draft: the patch opens and lands on the  author''s standing when they can write every touched path and the folder''s count  is met; otherwise it stays open with the author''s signature counted (when an Approver)  and the patch''s Approvers are asked to review. Author-only, Draft-only.'
+      description: |-
+        FilePatch is the author's act on their own Draft: the patch opens and lands on the
+         author's standing when they can write every touched path and the folder's count
+         is met; otherwise it stays open with the author's signature counted (when an Approver)
+         and the patch's Approvers are asked to review. Author-only, Draft-only.
+      operationId: OntologyManagementService_FilePatch
+      x-speakeasy-group: ontology
+      x-speakeasy-name-override: filePatch
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+        - name: Connect-Timeout-Ms
+          in: header
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/textql.rpc.public.patches.FilePatchRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/textql.rpc.public.patches.FilePatchResponse'
   /textql.rpc.public.patches.OntologyManagementService/FinalizeOntologyFileUpload:
     post:
       tags:
@@ -20368,6 +20410,11 @@ components:
         includeActionOptions:
           type: boolean
           title: include_action_options
+        before:
+          title: before
+          description: Exclusive upper timestamp bound, independent of the pagination cursor.
+          nullable: true
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: ListAuditLogsRequest
       additionalProperties: false
     textql.rpc.public.audit_log.ListAuditLogsResponse:
@@ -34377,6 +34424,52 @@ components:
         FileChatUsage is one chat that retrieved a ontology file inside the
          observation window. Only pulls attributed to a chat are listed — background
          or sandbox reads carry no chat id and are excluded.
+    textql.rpc.public.patches.FilePatchRequest:
+      type: object
+      properties:
+        patchId:
+          type: string
+          title: patch_id
+        expectedGitRef:
+          type: string
+          title: expected_git_ref
+        forReview:
+          type: boolean
+          title: for_review
+      title: FilePatchRequest
+      additionalProperties: false
+    textql.rpc.public.patches.FilePatchResponse:
+      type: object
+      properties:
+        merged:
+          type: boolean
+          title: merged
+        approvalCount:
+          type: integer
+          title: approval_count
+          format: int32
+        requiredApprovals:
+          type: integer
+          title: required_approvals
+          format: int32
+        openedForReview:
+          type: boolean
+          title: opened_for_review
+          description: 'opened_for_review: the patch did not land; its Approvers were asked to review.'
+        awaitingRemoteMerge:
+          type: boolean
+          title: awaiting_remote_merge
+        remotePrUrl:
+          type: string
+          title: remote_pr_url
+          nullable: true
+        reason:
+          type: string
+          title: reason
+          description: 'reason: why the patch did not land, in the approval engine''s words.'
+          nullable: true
+      title: FilePatchResponse
+      additionalProperties: false
     textql.rpc.public.patches.FileUsage:
       type: object
       properties:
@@ -42069,7 +42162,7 @@ components:
         tool:
           type: string
           title: tool
-          description: '"python" | "bash" | "sql"'
+          description: '"python" | "bash" | "sql" | "ontology_actions"'
         enabled:
           type: boolean
           title: enabled
@@ -43341,6 +43434,10 @@ components:
           type: string
           title: name
           description: Workspace name (fetched from Slack API)
+          nullable: true
+        needsReconnect:
+          type: boolean
+          title: needs_reconnect
           nullable: true
       title: Installation
       additionalProperties: false
