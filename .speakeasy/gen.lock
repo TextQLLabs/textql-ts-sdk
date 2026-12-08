@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 1.4.81
-  configChecksum: adb8dbf0fee24063cd372c76808e4e43
+  releaseVersion: 1.4.82
+  configChecksum: 3dc1d42a0129febb61a16bb99361649b
   repoURL: https://github.com/TextQLLabs/textql-ts-sdk.git
   installationURL: https://github.com/TextQLLabs/textql-ts-sdk
   published: true
 persistentEdits:
-  generation_id: 425b9a81-1f00-492e-97d0-d07ee33215fd
-  pristine_commit_hash: 8a39811ebf56a38c1d341fb25f367f6e3100bea3
-  pristine_tree_hash: 4c473f9519918e455d30d3a8db0344e37a0a8581
+  generation_id: 7858ef6b-f7c4-4df8-a40d-8d912cad865a
+  pristine_commit_hash: 57c1eb7f367440754dcad8a48555cca71df1f69f
+  pristine_tree_hash: a7f1a8255519d02513b23373a189c6cdd9453caa
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -10716,12 +10716,12 @@ trackedFiles:
     pristine_git_object: 60f0d3bf4a5a05af015e1e000bfc33c0b70f4c28
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:9cf0d9230d56bdde77e5999877c17791d45eecf2
-    pristine_git_object: c0ac7f4fc05730c15d07e504a7ce04e2b5969779
+    last_write_checksum: sha1:f39bbe5fa40518bffbd98f2065be10cfe03961ab
+    pristine_git_object: f03e268e9ca254eb045fee59849aff8e1c9a1bff
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:89f229c754c892563f652e884937158e14fd8728
-    pristine_git_object: e0713be5abc739aee06891d371953d538d7cc034
+    last_write_checksum: sha1:dd9bbe99960752e88a1276914f407564ba419836
+    pristine_git_object: 3ed62311b0b08d19da1ceaea4261075710765380
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:90c7a7ba520b46595bc2152d7525764c3f724e20
@@ -12516,8 +12516,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:6819d780d498258048b7a9c20c7174dc8d57623b
-    pristine_git_object: 6f3ea85b8cb6e0f31d6df71038e6cf7a8332bbba
+    last_write_checksum: sha1:3e4129b3d3cfc1d1511cf4f8d559d855bf97a20e
+    pristine_git_object: a224a99e39ea4130758d055b3128950b20ec072a
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:d49408b88c0328b6ff59dc02466fc956dfd3c706
@@ -26626,4 +26626,3 @@ examples:
         default:
           application/json: {"code": "not_found"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `textql.ontology.filePatch()`: **Added**\n* `textql.auditLogs.list()`: \n  *  `request.body.before` **Added**\n* `textql.slack.listInstallations()`:  `response.installations[].needsReconnect` **Added**\n"
