@@ -839,3 +839,11 @@ Based on:
 - Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
 ### Generated
 - [typescript v1.4.82] .
+
+## 2026-12-09 17:12:56
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.4.83] .

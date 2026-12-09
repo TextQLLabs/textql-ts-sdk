@@ -1,4 +1,4 @@
-speakeasyVersion: 1.813.4
+speakeasyVersion: 1.814.2
 sources:
     TextQL API:
         sourceNamespace: textql-api
@@ -14,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:b85729848162c277d424d16437d6bc2d7a5fccfdf9269b3deb0577b4458aaa75
         sourceBlobDigest: sha256:4ea2176cee5e7c14c3111363b3a57730fee415d3d4287100bd4acd365b7fae03
         codeSamplesNamespace: textql-api-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:73f101a19a70f3de183ecd45927df8819a257bf11f8015f325aa07f763ba92dc
+        codeSamplesRevisionDigest: sha256:88a2ee4e34885a8574ac65683591374634d00e5ce431c5dc64cf44a79d5c5d88
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

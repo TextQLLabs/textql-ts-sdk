@@ -2,7 +2,7 @@
 
 {
   "name": "@textql/sdk",
-  "version": "1.4.82",
+  "version": "1.4.83",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
